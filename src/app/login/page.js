@@ -84,10 +84,10 @@ export default function LoginPage() {
 
         <div className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-[#8B7CC7]/10 blur-[120px]" />
 
-        <div className="relative mx-auto grid w-full max-w-[1100px] overflow-hidden rounded-3xl border border-[#3A3A52] bg-[#211B36]/80 shadow-2xl lg:grid-cols-2">
+        <div className="relative mx-auto grid w-full max-w-[1100px]/ overflow-hidden rounded-3xl border border-[#3A3A52] bg-[#211B36]/80 shadow-2xl lg:grid-cols-2">
 
           {/* Left Panel */}
-          <div className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-[#2A1E4D] via-[#211B36] to-[#0E0B1D] p-12 lg:flex">
+          <div className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br. from-[#2A1E4D] via-[#211B36] to-[#0E0B1D] p-12 lg:flex">
 
             <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full border border-[#8B7CC7]/20" />
 
@@ -115,7 +115,7 @@ export default function LoginPage() {
               </p>
             </div>
 
-            <div className="relative mt-16 rounded-2xl border border-[#8B7CC7]/20 bg-white/[0.04] p-6 backdrop-blur-xl">
+            <div className="relative mt-16 rounded-2xl border border-[#8B7CC7]/20 bg-white/[0.04]. p-6 backdrop-blur-xl">
               <div className="flex items-center gap-3">
                 <div className="rounded-xl bg-[#5A3B8C]/50 p-3">
                   <Sparkles size={22} className="text-[#C9C2E3]" />
