@@ -11,7 +11,7 @@ const companies = [
 export default function TrustedCompanies() {
   return (
     <section className="bg-[#0E0B1D] px-6 py-20 sm:px-10 lg:py-24">
-      <div className="mx-auto max-w-[1400px]">
+      <div className="mx-auto max-w-\[1400px]">
 
         <p className="text-center text-xs font-semibold tracking-[0.25em] text-[#8B7CC7]">
           OPPORTUNITIES FROM COMPANIES THAT MOVE THE WORLD

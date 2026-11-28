@@ -111,7 +111,7 @@ export default function PricingPage() {
       <main className="min-h-screen overflow-hidden bg-[#0E0B1D] text-white">
         {/* Hero */}
         <section className="relative px-6 pb-16 pt-24 sm:pt-32">
-          <div className="absolute left-1/2 top-0 h-[450px] w-[700px] -translate-x-1/2 rounded-full bg-[#5A3B8C]/20 blur-[150px]" />
+          <div className="absolute left-1/2 top-0 h-\[450px] w-\[700px] -translate-x-1/2 rounded-full bg-[#5A3B8C]/20 blur-[150px]" />
 
           <div className="relative mx-auto max-w-4xl text-center">
             <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-[#8B7CC7]/30 bg-[#2A1E4D]/40 px-4 py-2 text-sm text-[#C9C2E3]">
@@ -170,9 +170,9 @@ export default function PricingPage() {
               return (
                 <article
                   key={plan.name}
-                  className={`relative flex flex-col rounded-[2rem] border p-8 transition duration-300 hover:-translate-y-2 ${
+                  className={`relative flex flex-col rounded-.[2rem] border p-8 transition duration-300 hover:-translate-y-2 ${
                     plan.popular
-                      ? "border-[#A99AE3]/70 bg-gradient-to-b from-[#35275A] to-[#1A142B] shadow-[0_20px_80px_rgba(90,59,140,0.18)]"
+                      ? "border-[#A99AE3]/70 bg-gradient-to-b. from-[#35275A] to-[#1A142B] shadow-[0_20px_80px_rgba(90,59,140,0.18)]"
                       : "border-white/10 bg-[#211B36]"
                   }`}
                 >
@@ -216,7 +216,7 @@ export default function PricingPage() {
                     className={`mt-8 flex items-center justify-center gap-2 rounded-xl px-5 py-4 text-sm font-semibold transition hover:-translate-y-0.5 ${
                       plan.popular
                         ? "bg-[#8B7CC7] text-white hover:bg-[#9A8AD6]"
-                        : "border border-white/15 bg-white/[0.04] text-white hover:border-[#8B7CC7] hover:bg-[#8B7CC7]/10"
+                        : "border border-white/15 bg-white\/[0.04] text-white hover:border-[#8B7CC7] hover:bg-[#8B7CC7]/10"
                     }`}
                   >
                     {plan.button}
@@ -248,7 +248,7 @@ export default function PricingPage() {
                         key={feature}
                         className="flex items-start gap-3 text-sm text-[#C9C2E3]/30"
                       >
-                        <span className="mt-0.5 w-[17px] text-center">—</span>
+                        <span className="mt-0.5 w-[17px]\ text-center">—</span>
                         {feature}
                       </li>
                     ))}
@@ -370,7 +370,7 @@ export default function PricingPage() {
 
         {/* Final CTA */}
         <section className="px-6 pb-24">
-          <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] border border-[#8B7CC7]/25 bg-gradient-to-br from-[#2A1E4D] to-[#171127] px-8 py-16 text-center sm:px-16 sm:py-20">
+          <div className="relative mx-auto max-w-7xl overflow-hidden rounded-\[2rem] border border-[#8B7CC7]/25 bg-gradient-to-br. from-[#2A1E4D] to-[#171127] px-8 py-16 text-center sm:px-16 sm:py-20">
             <div className="absolute left-1/2 top-0 h-64 w-64 -translate-x-1/2 rounded-full bg-[#8B7CC7]/20 blur-[100px]" />
 
             <div className="relative">

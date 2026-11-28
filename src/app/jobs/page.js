@@ -1,6 +1,7 @@
 
 "use client";
 
+import { jobs } from "@/lib/jobs";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
@@ -15,111 +16,26 @@ import {
   Wallet,
 } from "lucide-react";
 
-const jobs = [
-  {
-    id: 1,
-    title: "Senior Frontend Developer",
-    company: "TechNova",
-    location: "Remote",
-    category: "Development",
-    type: "Full-time",
-    workplace: "Remote",
-    salary: "$80k - $110k",
-    posted: "2 days ago",
-    description:
-      "Build modern web experiences using React, JavaScript and modern frontend technologies.",
-    initials: "T",
-    featured: true,
-  },
-  {
-    id: 2,
-    title: "Product Designer",
-    company: "Layers Studio",
-    location: "New York",
-    category: "Design",
-    type: "Full-time",
-    workplace: "Hybrid",
-    salary: "$70k - $95k",
-    posted: "1 day ago",
-    description:
-      "Create thoughtful user experiences and collaborate with product and engineering teams.",
-    initials: "L",
-    featured: true,
-  },
-  {
-    id: 3,
-    title: "Product Manager",
-    company: "Vertex Labs",
-    location: "New York",
-    category: "Management",
-    type: "Contract",
-    workplace: "Hybrid",
-    salary: "$90k - $120k",
-    posted: "3 days ago",
-    description:
-      "Lead product initiatives and coordinate cross-functional teams to deliver great products.",
-    initials: "V",
-    featured: false,
-  },
-  {
-    id: 4,
-    title: "Digital Marketing Specialist",
-    company: "Nexora",
-    location: "Remote",
-    category: "Marketing",
-    type: "Full-time",
-    workplace: "Remote",
-    salary: "$55k - $75k",
-    posted: "4 days ago",
-    description:
-      "Develop creative campaigns and help brands connect with their target audiences.",
-    initials: "N",
-    featured: false,
-  },
-  {
-    id: 5,
-    title: "Business Analyst",
-    company: "Horizon Group",
-    location: "London",
-    category: "Business",
-    type: "Part-time",
-    workplace: "On-site",
-    salary: "$45k - $65k",
-    posted: "5 days ago",
-    description:
-      "Analyze business requirements and help teams make informed decisions.",
-    initials: "H",
-    featured: false,
-  },
-  {
-    id: 6,
-    title: "Customer Support Executive",
-    company: "CloudSync",
-    location: "Remote",
-    category: "Customer Support",
-    type: "Full-time",
-    workplace: "Remote",
-    salary: "$35k - $50k",
-    posted: "1 week ago",
-    description:
-      "Support customers and deliver helpful solutions across multiple communication channels.",
-    initials: "C",
-    featured: false,
-  },
-];
-
+// Filter options
 const categories = [
   "Development",
   "Design",
-  "Business",
-  "Marketing",
   "Management",
+  "Marketing",
+  "Business",
   "Customer Support",
 ];
 
-const employmentTypes = ["Full-time", "Part-time", "Contract"];
+const employmentTypes = [
+  "Full-time",
+  "Part-time",
+  "Contract",
+  "Internship",
+];
+
 const workplaces = ["Remote", "Hybrid", "On-site"];
 
+// Reusable filter component
 function FilterGroup({ title, options, selected, onChange }) {
   return (
     <div className="border-b border-[#3A3A52] py-6">
@@ -150,12 +66,15 @@ function FilterGroup({ title, options, selected, onChange }) {
 export default function JobsPage() {
   const [keyword, setKeyword] = useState("");
   const [location, setLocation] = useState("");
+
   const [selectedCategories, setSelectedCategories] = useState([]);
   const [selectedTypes, setSelectedTypes] = useState([]);
   const [selectedWorkplaces, setSelectedWorkplaces] = useState([]);
+
   const [sortBy, setSortBy] = useState("relevant");
   const [savedJobs, setSavedJobs] = useState([]);
 
+  // Toggle filters
   function toggleFilter(value, setter, current) {
     setter(
       current.includes(value)
@@ -164,14 +83,17 @@ export default function JobsPage() {
     );
   }
 
+  // Clear all filters
   function clearFilters() {
     setKeyword("");
     setLocation("");
     setSelectedCategories([]);
     setSelectedTypes([]);
     setSelectedWorkplaces([]);
+    setSortBy("relevant");
   }
 
+  // Filter and sort jobs
   const filteredJobs = useMemo(() => {
     let result = jobs.filter((job) => {
       const searchText =
@@ -208,7 +130,7 @@ export default function JobsPage() {
 
     if (sortBy === "newest") {
       result = [...result].sort(
-        (a, b) => a.id - b.id
+        (a, b) => a.postedDays - b.postedDays
       );
     }
 
@@ -222,6 +144,7 @@ export default function JobsPage() {
     sortBy,
   ]);
 
+  // Save / unsave jobs
   function toggleSave(id) {
     setSavedJobs((current) =>
       current.includes(id)
@@ -235,7 +158,7 @@ export default function JobsPage() {
 
       {/* Navbar */}
       <header className="sticky top-0 z-40 border-b border-[#3A3A52] bg-[#0E0B1D]/90 backdrop-blur-xl">
-        <nav className="mx-auto flex h-20 max-w-/[1400px] items-center justify-between px-6">
+        <nav className="mx-auto flex h-20 max-w-[1400px]. items-center justify-between px-6">
 
           <Link href="/" className="text-2xl font-extrabold tracking-tight">
             Hire<span className="text-[#8B7CC7]">Loop</span>.
@@ -245,11 +168,17 @@ export default function JobsPage() {
             <Link href="/" className="transition hover:text-[#C9C2E3]">
               Home
             </Link>
+
             <Link href="/jobs" className="text-[#8B7CC7]">
               Find Jobs
             </Link>
-            <Link href="/companies" className="transition hover:text-[#C9C2E3]">
-              Companies
+
+            <Link href="/employers" className="transition hover:text-[#C9C2E3]">
+              Employers
+            </Link>
+
+            <Link href="/about" className="transition hover:text-[#C9C2E3]">
+              About Us
             </Link>
           </div>
 
@@ -268,7 +197,7 @@ export default function JobsPage() {
 
         <div className="pointer-events-none absolute -right-20 -top-40 h-96 w-96 rounded-full border border-[#8B7CC7]/15" />
 
-        <div className="relative mx-auto max-w-/[1400px]">
+        <div className="relative mx-auto max-w-[1400px].">
 
           <p className="text-xs font-bold tracking-[0.25em] text-[#8B7CC7]">
             EXPLORE OPPORTUNITIES
@@ -291,6 +220,7 @@ export default function JobsPage() {
 
             <div className="flex items-center gap-3 px-3">
               <Search size={19} className="shrink-0 text-[#8B7CC7]" />
+
               <input
                 value={keyword}
                 onChange={(e) => setKeyword(e.target.value)}
@@ -302,6 +232,7 @@ export default function JobsPage() {
 
             <div className="flex items-center gap-3 border-t border-[#3A3A52] px-3 sm:border-l sm:border-t-0">
               <MapPin size={19} className="shrink-0 text-[#8B7CC7]" />
+
               <input
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
@@ -312,7 +243,7 @@ export default function JobsPage() {
             </div>
 
             <button
-              onClick={() => {}}
+              type="button"
               className="flex items-center justify-center gap-2 rounded-xl bg-[#5A3B8C] px-7 py-4 text-sm font-bold transition hover:bg-[#8B7CC7] hover:text-[#0E0B1D]"
             >
               <Search size={17} />
@@ -320,12 +251,11 @@ export default function JobsPage() {
             </button>
 
           </div>
-
         </div>
       </section>
 
       {/* Jobs content */}
-      <section className="mx-auto grid max-w-/[1400px] gap-10 px-6 py-16 lg:grid-cols-[270px_1fr]">
+      <section className="mx-auto grid max-w-[1400px]. gap-10 px-6 py-16 lg:grid-cols-[270px_1fr]">
 
         {/* Sidebar */}
         <aside className="h-fit rounded-2xl border border-[#3A3A52] bg-[#211B36]/70 p-6">
@@ -337,6 +267,7 @@ export default function JobsPage() {
             </div>
 
             <button
+              type="button"
               onClick={clearFilters}
               className="text-xs font-semibold text-[#8B7CC7] hover:text-[#C9C2E3]"
             >
@@ -373,7 +304,7 @@ export default function JobsPage() {
 
         </aside>
 
-        {/* Listings */}
+        {/* Job listings */}
         <div>
 
           <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
@@ -429,6 +360,7 @@ export default function JobsPage() {
                   </div>
 
                   <button
+                    type="button"
                     onClick={() => toggleSave(job.id)}
                     aria-label={savedJobs.includes(job.id) ? "Unsave job" : "Save job"}
                     title={savedJobs.includes(job.id) ? "Unsave job" : "Save job"}
@@ -438,7 +370,10 @@ export default function JobsPage() {
                         : "border-[#3A3A52] text-[#8B7CC7] hover:border-[#8B7CC7]"
                     }`}
                   >
-                    <Bookmark size={18} fill={savedJobs.includes(job.id) ? "currentColor" : "none"} />
+                    <Bookmark
+                      size={18}
+                      fill={savedJobs.includes(job.id) ? "currentColor" : "none"}
+                    />
                   </button>
 
                 </div>
@@ -476,7 +411,6 @@ export default function JobsPage() {
                   <div className="flex items-center gap-2">
                     <Wallet size={18} className="text-[#8B7CC7]" />
                     <span className="text-sm font-bold">{job.salary}</span>
-                    <span className="text-xs text-[#C9C2E3]/40">/ year</span>
                   </div>
 
                   <Link
@@ -506,6 +440,7 @@ export default function JobsPage() {
                 </p>
 
                 <button
+                  type="button"
                   onClick={clearFilters}
                   className="mt-6 rounded-full bg-[#5A3B8C] px-6 py-3 text-sm font-bold hover:bg-[#8B7CC7] hover:text-[#0E0B1D]"
                 >
@@ -519,7 +454,6 @@ export default function JobsPage() {
         </div>
 
       </section>
-
     </main>
   );
 }
