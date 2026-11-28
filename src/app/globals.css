@@ -1,0 +1,163 @@
+
+@import "tailwindcss";
+
+/* =========================================
+   HIRELOOP — BRAND DESIGN SYSTEM
+========================================= */
+
+:root {
+  --color-midnight: #0E0B1D;
+  --color-deep-violet: #2A1E4D;
+  --color-royal-purple: #5A3B8C;
+  --color-soft-violet: #8B7CC7;
+  --color-lavender: #C9C2E3;
+  --color-slate-violet: #3A3A52;
+
+  --background: var(--color-midnight);
+  --foreground: var(--color-lavender);
+
+  --surface: var(--color-deep-violet);
+  --primary: var(--color-royal-purple);
+
+  --border: rgba(201, 194, 227, 0.14);
+
+  --shadow-card: 0 20px 60px rgba(0, 0, 0, 0.24);
+}
+
+/* =========================================
+   BASE STYLES
+   Keep these inside @layer base so Tailwind
+   utilities can override them.
+========================================= */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+  }
+
+  body {
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: Arial, Helvetica, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  ::selection {
+    background: var(--color-royal-purple);
+    color: white;
+  }
+}
+
+/* =========================================
+   BRAND UTILITIES
+========================================= */
+
+.text-gradient {
+  background: linear-gradient(
+    120deg,
+    var(--color-soft-violet),
+    var(--color-lavender)
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.bg-brand {
+  background: var(--color-royal-purple);
+}
+
+.bg-brand-gradient {
+  background: linear-gradient(
+    135deg,
+    var(--color-royal-purple),
+    var(--color-deep-violet)
+  );
+}
+
+.surface-card {
+  background: var(--color-deep-violet);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-card);
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.7s ease-out both;
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-midnight);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-slate-violet);
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-soft-violet);
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
