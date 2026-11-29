@@ -3,7 +3,9 @@
 
 import { useState, Suspense } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { authClient } from "@/lib/auth-client";
+
 import {
   UserRound,
   Building2,
@@ -13,13 +15,17 @@ import {
   BriefcaseBusiness,
   ShieldCheck,
   CheckCircle2,
+  Loader2,
 } from "lucide-react";
+
 import Navbar from "@/components/layout/Navbar";
 
 function RegisterForm() {
   const searchParams = useSearchParams();
+  const router = useRouter();
 
   const requestedRole = searchParams.get("role");
+
   const initialRole =
     requestedRole === "employer" ? "employer" : "job-seeker";
 
@@ -27,6 +33,7 @@ function RegisterForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -38,16 +45,29 @@ function RegisterForm() {
 
   const isEmployer = role === "employer";
 
+  const inputStyle =
+    "w-full rounded-xl border border-white/10 bg-[#171329] px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-[#77718F] focus:border-[#8B7CC7]";
+
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+    const { name, value } = e.target;
+
+    setFormData((previous) => ({
+      ...previous,
+      [name]: value,
+    }));
   };
 
-  const handleSubmit = (e) => {
+  const handleRoleChange = (newRole) => {
+    setRole(newRole);
+    setMessage("");
+  };
+
+  // REAL BETTER AUTH REGISTRATION
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setMessage("");
+
+    if (loading) return;
 
     if (formData.password.length < 8) {
       setMessage("Password must be at least 8 characters.");
@@ -59,18 +79,45 @@ function RegisterForm() {
       return;
     }
 
-    if (isEmployer && !formData.company.trim()) {
-      setMessage("Please enter your company name.");
+    if (isEmployer) {
+      setMessage(
+        "Employer registration is coming soon. Company verification will be required before an employer account is activated."
+      );
       return;
     }
 
-    setMessage(
-      "Registration form validated! Authentication will be connected next."
-    );
-  };
+    try {
+      setLoading(true);
 
-  const inputStyle =
-    "w-full rounded-xl border border-white/10 bg-[#171329] px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-[#77718F] focus:border-[#8B7CC7]";
+      const { data, error } = await authClient.signUp.email({
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        password: formData.password,
+      });
+
+      if (error) {
+        setMessage(
+          error.message || "Registration failed. Please try again."
+        );
+        return;
+      }
+
+      if (data) {
+        setMessage("Account created successfully! Redirecting...");
+
+        router.push("/");
+        router.refresh();
+      }
+    } catch (error) {
+      console.error("Registration error:", error);
+
+      setMessage(
+        "Something went wrong. Please check your connection and try again."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <>
@@ -79,7 +126,8 @@ function RegisterForm() {
       <main className="min-h-screen bg-[#0E0B1D] px-5 pb-20 pt-32 text-white">
         <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-2">
 
-          {/* Left information section */}
+          {/* LEFT INFORMATION SECTION */}
+
           <section className="hidden lg:block">
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#8B7CC7]/30 bg-[#2A1E4D]/40 px-4 py-2 text-sm text-[#C9C2E3]">
               <BriefcaseBusiness size={16} />
@@ -106,8 +154,13 @@ function RegisterForm() {
                 "Connect with companies and talented people",
               ].map((item) => (
                 <div key={item} className="flex items-center gap-3">
-                  <CheckCircle2 className="text-[#A995E8]" size={20} />
-                  <span className="text-sm text-[#C9C2E3]">{item}</span>
+                  <CheckCircle2
+                    className="text-[#A995E8]"
+                    size={20}
+                  />
+                  <span className="text-sm text-[#C9C2E3]">
+                    {item}
+                  </span>
                 </div>
               ))}
             </div>
@@ -116,6 +169,7 @@ function RegisterForm() {
               <p className="text-lg font-semibold">
                 One platform. New possibilities.
               </p>
+
               <p className="mt-2 text-sm leading-6 text-[#B9B1D0]">
                 Whether you're looking for your next job or
                 searching for the right talent, HireLoop brings
@@ -124,7 +178,8 @@ function RegisterForm() {
             </div>
           </section>
 
-          {/* Registration form */}
+          {/* REGISTRATION FORM */}
+
           <section className="mx-auto w-full max-w-md">
             <div className="mb-8 text-center lg:text-left">
               <p className="mb-3 text-sm font-medium text-[#A995E8]">
@@ -140,14 +195,12 @@ function RegisterForm() {
               </p>
             </div>
 
-            {/* Role selector */}
+            {/* ROLE SELECTOR */}
+
             <div className="mb-7 grid grid-cols-2 gap-3">
               <button
                 type="button"
-                onClick={() => {
-                  setRole("job-seeker");
-                  setMessage("");
-                }}
+                onClick={() => handleRoleChange("job-seeker")}
                 className={`flex items-center justify-center gap-2 rounded-xl border p-3 text-sm font-medium transition ${
                   role === "job-seeker"
                     ? "border-[#8B7CC7] bg-[#2A1E4D] text-white"
@@ -160,10 +213,7 @@ function RegisterForm() {
 
               <button
                 type="button"
-                onClick={() => {
-                  setRole("employer");
-                  setMessage("");
-                }}
+                onClick={() => handleRoleChange("employer")}
                 className={`flex items-center justify-center gap-2 rounded-xl border p-3 text-sm font-medium transition ${
                   role === "employer"
                     ? "border-[#8B7CC7] bg-[#2A1E4D] text-white"
@@ -179,10 +229,13 @@ function RegisterForm() {
               onSubmit={handleSubmit}
               className="space-y-5 rounded-2xl border border-white/10 bg-[#171329]/80 p-6 shadow-2xl sm:p-8"
             >
+              {/* NAME */}
+
               <div>
                 <label className="mb-2 block text-sm text-[#C9C2E3]">
                   {isEmployer ? "Contact Person Name" : "Full Name"}
                 </label>
+
                 <input
                   type="text"
                   name="name"
@@ -195,11 +248,14 @@ function RegisterForm() {
                 />
               </div>
 
+              {/* COMPANY */}
+
               {isEmployer && (
                 <div>
                   <label className="mb-2 block text-sm text-[#C9C2E3]">
                     Company Name
                   </label>
+
                   <input
                     type="text"
                     name="company"
@@ -213,10 +269,13 @@ function RegisterForm() {
                 </div>
               )}
 
+              {/* EMAIL */}
+
               <div>
                 <label className="mb-2 block text-sm text-[#C9C2E3]">
                   Email Address
                 </label>
+
                 <input
                   type="email"
                   name="email"
@@ -228,6 +287,8 @@ function RegisterForm() {
                   required
                 />
               </div>
+
+              {/* PASSWORD */}
 
               <div>
                 <label className="mb-2 block text-sm text-[#C9C2E3]">
@@ -251,12 +312,20 @@ function RegisterForm() {
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
                     className="absolute right-4 top-1/2 -translate-y-1/2 text-[#A9A3BD]"
-                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    aria-label={
+                      showPassword ? "Hide password" : "Show password"
+                    }
                   >
-                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                    {showPassword ? (
+                      <EyeOff size={18} />
+                    ) : (
+                      <Eye size={18} />
+                    )}
                   </button>
                 </div>
               </div>
+
+              {/* CONFIRM PASSWORD */}
 
               <div>
                 <label className="mb-2 block text-sm text-[#C9C2E3]">
@@ -282,7 +351,9 @@ function RegisterForm() {
                     }
                     className="absolute right-4 top-1/2 -translate-y-1/2 text-[#A9A3BD]"
                     aria-label={
-                      showConfirmPassword ? "Hide password" : "Show password"
+                      showConfirmPassword
+                        ? "Hide password"
+                        : "Show password"
                     }
                   >
                     {showConfirmPassword ? (
@@ -294,21 +365,36 @@ function RegisterForm() {
                 </div>
               </div>
 
+              {/* MESSAGE */}
+
               {message && (
                 <p
                   role="status"
+                  aria-live="polite"
                   className="rounded-xl border border-[#8B7CC7]/30 bg-[#2A1E4D]/50 p-3 text-sm text-[#C9C2E3]"
                 >
                   {message}
                 </p>
               )}
 
+              {/* SUBMIT BUTTON */}
+
               <button
                 type="submit"
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r. from-[#5A3B8C] to-[#8B7CC7] py-4 font-semibold text-white transition hover:brightness-110"
+                disabled={loading}
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r. from-[#5A3B8C] to-[#8B7CC7] py-4 font-semibold text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                Create {isEmployer ? "Employer" : "Job Seeker"} Account
-                <ArrowRight size={18} />
+                {loading ? (
+                  <>
+                    <Loader2 size={18} className="animate-spin" />
+                    Creating Account...
+                  </>
+                ) : (
+                  <>
+                    Create {isEmployer ? "Employer" : "Job Seeker"} Account
+                    <ArrowRight size={18} />
+                  </>
+                )}
               </button>
 
               <p className="text-center text-xs leading-5 text-[#827B9A]">
@@ -316,6 +402,8 @@ function RegisterForm() {
                 Terms of Service and Privacy Policy.
               </p>
             </form>
+
+            {/* LOGIN LINK */}
 
             <p className="mt-7 text-center text-sm text-[#A9A3BD]">
               Already have an account?{" "}
@@ -326,6 +414,8 @@ function RegisterForm() {
                 Sign in
               </Link>
             </p>
+
+            {/* SECURITY NOTE */}
 
             <div className="mt-6 flex items-center justify-center gap-2 text-xs text-[#827B9A]">
               <ShieldCheck size={15} />

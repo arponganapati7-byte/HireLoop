@@ -10,6 +10,18 @@ export const auth = betterAuth({
 
   emailAndPassword: {
     enabled: true,
+    minPasswordLength: 8,
+  },
+
+  user: {
+    additionalFields: {
+      role: {
+        type: "string",
+        required: true,
+        defaultValue: "job-seeker",
+        input: false,
+      },
+    },
   },
 
   trustedOrigins: ["http://localhost:3000"],
