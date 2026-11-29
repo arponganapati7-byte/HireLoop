@@ -399,7 +399,7 @@ function RegisterForm() {
               </button>
 
               <p className="text-center text-xs leading-5 text [#827B9A]">
-                By creating an account, you agree to HireLoop's
+                By creating an account, you agree to HireLoop&apos;s
                 Terms of Service and Privacy Policy.
               </p>
             </form>
