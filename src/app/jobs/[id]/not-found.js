@@ -23,7 +23,7 @@ export default function JobNotFound() {
           </h1>
 
           <p className="mt-5 leading-8 text-[#C9C2E3]/60">
-            We couldn't find the job you're looking for. It may not exist or
+            We couldn&apos;t find the job you&apos;re looking for. It may not exist or
             may have been removed.
           </p>
 
