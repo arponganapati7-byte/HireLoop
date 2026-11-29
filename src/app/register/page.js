@@ -171,7 +171,8 @@ function RegisterForm() {
               </p>
 
               <p className="mt-2 text-sm leading-6 text-[#B9B1D0]">
-                Whether you're looking for your next job or
+                Whether you&apos;re looking for your next job or
+          
                 searching for the right talent, HireLoop brings
                 opportunities together.
               </p>
@@ -397,7 +398,7 @@ function RegisterForm() {
                 )}
               </button>
 
-              <p className="text-center text-xs leading-5 text-[#827B9A]">
+              <p className="text-center text-xs leading-5 text [#827B9A]">
                 By creating an account, you agree to HireLoop's
                 Terms of Service and Privacy Policy.
               </p>
