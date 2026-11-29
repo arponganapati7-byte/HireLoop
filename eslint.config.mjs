@@ -9,6 +9,7 @@ const eslintConfig = defineConfig([
     ".next/**",
     "out/**",
     "build/**",
+    "pages_backup/**",
     "next-env.d.ts",
   ]),
 ]);
