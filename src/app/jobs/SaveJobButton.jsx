@@ -15,7 +15,7 @@ export default function SaveJobButton({ jobId }) {
       className={`inline-flex items-center justify-center gap-2 rounded-xl border px-6 py-3 text-sm font-medium transition ${
         saved
           ? "border-[#8B7CC7] bg-[#5A3B8C] text-white"
-          : "border-white/15 bg-white\/[0.04] text-[#C9C2E3] hover:border-[#8B7CC7]"
+          : "border-white/15 bg-white./[0.04] text-[#C9C2E3] hover:border-[#8B7CC7]"
       }`}
     >
       <Bookmark size={17} fill={saved ? "currentColor" : "none"} />
