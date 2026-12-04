@@ -24,6 +24,16 @@ The `pages/api` directory is mapped to `/api/*`. Files in this directory are tre
 
 This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## MongoDB connection
+
+Set `MONGODB_URI` in `.env.local` to the MongoDB Atlas SRV connection string for this project. The standalone connection check loads `.env.local` and tests that exact URI:
+
+```bash
+npm run test:mongodb
+```
+
+If the check fails with a TLS alert or server-selection error, verify that your current public IP is listed in the Atlas project's **Network Access** IP access list. For deployed environments, allow the application's outbound IP instead. Do not disable TLS or allow access from `0.0.0.0/0` as a workaround.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
