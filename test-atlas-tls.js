@@ -1,5 +1,6 @@
 
 const tls = require("tls");
+const dns = require("dns").promises;
 
 const hosts = [
   "ac-m6e7ulu-shard-00-00.xy3s8ps.mongodb.net",
@@ -7,12 +8,10 @@ const hosts = [
   "ac-m6e7ulu-shard-00-02.xy3s8ps.mongodb.net",
 ];
 
-async function testNode(host) {
+function testIP(host, address) {
   return new Promise((resolve) => {
-    console.log(`\nTesting: ${host}`);
-
     const socket = tls.connect({
-      host,
+      host: address,
       port: 27017,
       servername: host,
       rejectUnauthorized: true,
@@ -20,20 +19,19 @@ async function testNode(host) {
     });
 
     socket.once("secureConnect", () => {
-      console.log("TLS SUCCESS");
-      console.log("Authorized:", socket.authorized);
+      console.log(`  ${address}: TLS SUCCESS`);
       socket.end();
       resolve();
     });
 
     socket.once("error", (error) => {
-      console.log("TLS FAILED:", error.code || error.message);
+      console.log(`  ${address}: TLS FAILED - ${error.code || error.message}`);
       socket.destroy();
       resolve();
     });
 
     socket.once("timeout", () => {
-      console.log("TLS TIMEOUT");
+      console.log(`  ${address}: TIMEOUT`);
       socket.destroy();
       resolve();
     });
@@ -42,7 +40,18 @@ async function testNode(host) {
 
 async function main() {
   for (const host of hosts) {
-    await testNode(host);
+    console.log(`\n${host}`);
+
+    try {
+      const addresses = await dns.lookup(host, { all: true });
+
+      for (const entry of addresses) {
+        console.log(`Resolved IP: ${entry.address}`);
+        await testIP(host, entry.address);
+      }
+    } catch (error) {
+      console.log("DNS error:", error.message);
+    }
   }
 }
 
